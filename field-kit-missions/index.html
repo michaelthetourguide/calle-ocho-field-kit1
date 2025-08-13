@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operation Calle Ocho — Field Kit (Missions)</title>
+  <meta name="theme-color" content="#0d47a1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="title">
+      <h1>Field Kit</h1>
+      <p class="subtitle">Operation Calle Ocho — Mission Recorder</p>
+    </div>
+    <div class="version" id="version"></div>
+  </header>
+
+  <section class="status-bar">
+    <div class="chip" id="gpsStatus">GPS: —</div>
+    <div class="chip" id="accStatus">±— m</div>
+    <div class="chip" id="lastFix">Last fix: —:—:—</div>
+    <div class="chip" id="storageUse">Storage: —</div>
+    <div class="chip" id="offlineChip" hidden>Offline</div>
+  </section>
+
+  <main class="container">
+    <div id="page-all" class="page hidden">
+      <div class="card">
+        <h2>All Saved Spots</h2>
+        <div class="list-head">
+          <button id="btnExport" class="btn">⬇️ Export JSON</button>
+          <label class="btn">
+            ⬆️ Import JSON
+            <input id="importInput" type="file" accept="application/json" hidden />
+          </label>
+          <button id="btnClearAll" class="btn danger">🗑️ Clear All</button>
+        </div>
+        <div id="spotsList" class="spots"></div>
+      </div>
+    </div>
+
+    <div id="page-mission" class="page">
+      <div class="card">
+        <h2 id="missionTitle">Mission</h2>
+        <div class="row">
+          <label>Custom label</label>
+          <input id="label" type="text" placeholder="e.g., Celia Cruz Star / Domino Park NE corner" maxlength="80" />
+        </div>
+
+        <div class="row toggles">
+          <label class="toggle"><input type="checkbox" id="highAccuracy" checked /> High accuracy</label>
+          <label class="toggle"><input type="checkbox" id="resizePhotos" checked /> Resize photos (1280px)</label>
+        </div>
+
+        <div class="row">
+          <div class="tasks" id="taskList"></div>
+        </div>
+
+        <div class="actions">
+          <button id="btnGetFix" class="btn primary">📍 Record Location</button>
+          <button id="btnEnableCompass" class="btn">🧭 Enable Compass</button>
+          <button id="btnRecordCompass" class="btn">🧭 Record Compass</button>
+          <button id="btnAddPhoto" class="btn">📷 Add Photo</button>
+          <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
+          <button id="btnSaveSpot" class="btn success" disabled>✅ Save Mission Entry</button>
+        </div>
+
+        <div class="assist">
+          <small>Tip: iPhone → Settings → Privacy &amp; Security → Location Services → Safari → <b>While Using</b> + <b>Precise</b>. For compass on iOS, you may need to grant Motion access.</small>
+        </div>
+        <div id="compassReadout" class="assist"></div>
+
+        <div id="thumbs" class="thumbs"></div>
+      </div>
+
+      <div class="card">
+        <h3>Saved for <span id="missionNameSmall"></span></h3>
+        <div id="missionSpots" class="spots"></div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-card">
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill" style="width:0%"></div></div>
+      <p id="overlayMsg">Working…</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden>Done!</div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
