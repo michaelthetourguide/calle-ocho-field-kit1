@@ -1,4 +1,4 @@
-const CACHE_NAME='field-kit-missions-cache-v1-2025-08-13';
+const CACHE_NAME='field-kit-missions-cache-v2-2026-11-11';
 const CORE=['./','./index.html','./css/styles.css','./js/app.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.map(k=>k===CACHE_NAME?null:caches.delete(k)))));self.clients.claim()});
